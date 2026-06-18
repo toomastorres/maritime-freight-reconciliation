@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Vista previa del dashboard del conciliador de fletes">
+  <rect width="920" height="560" rx="10" fill="#eef2ee"/>
+  <!-- barra Excel -->
+  <rect width="920" height="38" rx="10" fill="#185c38"/>
+  <rect y="20" width="920" height="18" fill="#185c38"/>
+  <circle cx="20" cy="19" r="5" fill="#ff5f56"/><circle cx="38" cy="19" r="5" fill="#ffbd2e"/><circle cx="56" cy="19" r="5" fill="#27c93f"/>
+  <text x="90" y="24" fill="#cdebd9" font-size="12">Conciliador_Maritimo_v2.xlsm  ·  DASHBOARD</text>
+  <rect x="0" y="38" width="920" height="22" fill="#217346"/>
+  <g fill="#dff0e6" font-size="11"><text x="16" y="53">Archivo</text><text x="74" y="53">Inicio</text><text x="126" y="53">Insertar</text><text x="196" y="53">Datos</text><text x="252" y="53">Conciliador ▾</text></g>
+
+  <text x="16" y="86" fill="#185c38" font-size="16" font-weight="800">⚓ Conciliación de Fletes — Viaje ATL0126</text>
+
+  <!-- KPIs -->
+  <g>
+    <rect x="16" y="98" width="214" height="66" rx="8" fill="#fff" stroke="#d6e3da"/>
+    <text x="32" y="120" fill="#5b6b60" font-size="11">Facturado (matriz)</text>
+    <text x="32" y="148" fill="#185c38" font-size="22" font-weight="800">USD 184.250</text>
+    <rect x="240" y="98" width="214" height="66" rx="8" fill="#fff" stroke="#d6e3da"/>
+    <text x="256" y="120" fill="#5b6b60" font-size="11">Cobrado (local)</text>
+    <text x="256" y="148" fill="#185c38" font-size="22" font-weight="800">USD 181.920</text>
+    <rect x="464" y="98" width="214" height="66" rx="8" fill="#fff" stroke="#d6e3da"/>
+    <text x="480" y="120" fill="#5b6b60" font-size="11">Pendiente de cobro</text>
+    <text x="480" y="148" fill="#b42318" font-size="22" font-weight="800">USD 2.330</text>
+    <rect x="688" y="98" width="216" height="66" rx="8" fill="#fff" stroke="#d6e3da"/>
+    <text x="704" y="120" fill="#5b6b60" font-size="11">Trasbordos a revisar</text>
+    <text x="704" y="148" fill="#a36a00" font-size="22" font-weight="800">3</text>
+  </g>
+
+  <!-- tabla de conciliación -->
+  <text x="16" y="190" fill="#185c38" font-size="13" font-weight="800">Conciliación por Shipment#</text>
+  <g font-size="10.5">
+    <rect x="16" y="198" width="600" height="24" fill="#217346"/>
+    <text x="26" y="214" fill="#fff">Shipment#</text>
+    <text x="126" y="214" fill="#fff">Buque Final</text>
+    <text x="246" y="214" fill="#fff">Facturado</text>
+    <text x="346" y="214" fill="#fff">Cobrado</text>
+    <text x="446" y="214" fill="#fff">Estado</text>
+  </g>
+  <g font-size="10.5" fill="#23332a">
+    <rect x="16" y="222" width="600" height="22" fill="#fff"/><rect x="16" y="244" width="600" height="22" fill="#f3f8f4"/>
+    <rect x="16" y="266" width="600" height="22" fill="#fff"/><rect x="16" y="288" width="600" height="22" fill="#f3f8f4"/>
+    <rect x="16" y="310" width="600" height="22" fill="#fff"/>
+    <g>
+      <text x="26" y="237">SHP-100482</text><text x="126" y="237">ATLANTIC STAR</text><text x="246" y="237">12.400</text><text x="346" y="237">12.400</text>
+      <text x="26" y="259">SHP-100517</text><text x="126" y="259">ATLANTIC STAR</text><text x="246" y="259">8.950</text><text x="346" y="259">8.730</text>
+      <text x="26" y="281">SHP-100533</text><text x="126" y="281">ATLANTIC NEBULA</text><text x="246" y="281">5.200</text><text x="346" y="281">5.200</text>
+      <text x="26" y="303">SHP-100571</text><text x="126" y="303" fill="#a36a00" font-style="italic">— (trasbordo)</text><text x="246" y="303">3.100</text><text x="346" y="303">0</text>
+      <text x="26" y="325">SHP-100588</text><text x="126" y="325">ATLANTIC NEBULA</text><text x="246" y="325">6.480</text><text x="346" y="325">6.480</text>
+    </g>
+    <g font-size="9">
+      <rect x="440" y="227" width="78" height="13" rx="6" fill="#dff3e4"/><text x="479" y="237" fill="#1e7a43" text-anchor="middle">MATCHED</text>
+      <rect x="440" y="249" width="78" height="13" rx="6" fill="#fff3d6"/><text x="479" y="259" fill="#a36a00" text-anchor="middle">PARTIAL</text>
+      <rect x="440" y="271" width="78" height="13" rx="6" fill="#dff3e4"/><text x="479" y="281" fill="#1e7a43" text-anchor="middle">MATCHED</text>
+      <rect x="440" y="293" width="92" height="13" rx="6" fill="#e4e9fb"/><text x="486" y="303" fill="#3a4db0" text-anchor="middle">UNMATCHED</text>
+      <rect x="440" y="315" width="78" height="13" rx="6" fill="#dff3e4"/><text x="479" y="325" fill="#1e7a43" text-anchor="middle">MATCHED</text>
+    </g>
+  </g>
+
+  <!-- panel ROE -->
+  <rect x="632" y="190" width="272" height="148" rx="8" fill="#fff" stroke="#d6e3da"/>
+  <text x="648" y="212" fill="#334155" font-size="12" font-weight="700">Motor de diferencia de cambio (ROE)</text>
+  <g font-size="11" fill="#23332a">
+    <text x="648" y="240">ROE matriz (implícito)</text><text x="888" y="240" text-anchor="end" font-weight="700">1,0840</text>
+    <text x="648" y="264">ROE agencia (pactado)</text><text x="888" y="264" text-anchor="end" font-weight="700">1,0790</text>
+    <line x1="648" y1="278" x2="888" y2="278" stroke="#e2e8e4"/>
+    <text x="648" y="300">Ajuste sobre EUR 46.500</text><text x="888" y="300" text-anchor="end" font-weight="800" fill="#b42318">USD 232,50</text>
+  </g>
+  <rect x="648" y="312" width="240" height="18" rx="9" fill="#fde0e0"/>
+  <text x="768" y="325" fill="#b42318" font-size="10.5" text-anchor="middle" font-weight="700">A FAVOR MATRIZ</text>
+
+  <!-- alertas -->
+  <rect x="16" y="352" width="888" height="40" rx="8" fill="#fff7e6" stroke="#f0d59a"/>
+  <text x="32" y="377" fill="#a36a00" font-size="11.5">⚠ 3 trasbordos sin buque final asignado · 1 factura "Con Inconveniente" retenida para Suplementaria · 1 late arrival</text>
+
+  <!-- pestañas -->
+  <rect x="0" y="528" width="920" height="32" fill="#f3f6f3"/>
+  <rect x="12" y="528" width="104" height="32" fill="#fff"/><text x="34" y="549" fill="#185c38" font-size="11" font-weight="700">DASHBOARD</text>
+  <g font-size="11" fill="#5b6b60"><text x="132" y="549">BASE_MAESTRA</text><text x="244" y="549">BASE_COBRADOS</text><text x="360" y="549">ANALISIS</text></g>
+</svg>

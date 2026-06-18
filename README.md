@@ -13,6 +13,8 @@
 > armado del libro** y la **documentación de reglas**. Los libros `.xlsm` y los `.xlsx` con
 > facturas reales **no** se incluyen; razones sociales y números de ejemplo fueron reemplazados.
 
+![Vista previa del dashboard](docs/preview.svg)
+
 ---
 
 ## El problema
