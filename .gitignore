@@ -1,0 +1,20 @@
+# Libros Excel y datos reales — NUNCA versionar
+*.xlsm
+*.xlsb
+*.xls
+*.xlsx
+~$*
+01_Entrada_XLSX/
+02_Procesados/
+03_Salidas_Rendiciones/
+Material de Conocimiento/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Tooling / OS
+.claude/
+.DS_Store
+Thumbs.db
