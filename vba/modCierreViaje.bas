@@ -164,7 +164,7 @@ Private Function ValidarViajePrevioAlCierre(tbl As ListObject, viaje As String) 
     If cntError > 0 Then problemas = problemas & "- " & cntError & " factura(s) con ERROR pendiente" & vbCrLf
     If cntPartial > 0 Then problemas = problemas & "- " & cntPartial & " factura(s) con diferencia de importes" & vbCrLf
     If cntUnmatched > 0 Then problemas = problemas & "- " & cntUnmatched & " factura(s) sin conciliar" & vbCrLf
-    If cntFaltaFact > 0 Then problemas = problemas & "- " & cntFaltaFact & " cobro(s) sin factura de Napoles" & vbCrLf
+    If cntFaltaFact > 0 Then problemas = problemas & "- " & cntFaltaFact & " cobro(s) sin factura de Matriz" & vbCrLf
     If cntPendBuque > 0 Then problemas = problemas & "- " & cntPendBuque & " trasbordo(s) sin buque asignado" & vbCrLf
 
     ValidarViajePrevioAlCierre = problemas

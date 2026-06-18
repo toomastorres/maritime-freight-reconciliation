@@ -2,7 +2,7 @@ Attribute VB_Name = "modImportFacturas"
 Option Explicit
 
 ' ============================================================================
-' modImportFacturas - Importacion de facturas XLSX de Napoles
+' modImportFacturas - Importacion de facturas XLSX de Matriz
 ' Sistema Conciliador Maritimo v2.0
 '
 ' Flujo:
@@ -49,7 +49,7 @@ Public Sub IMPORTAR_FACTURAS()
     ' Procesar cada archivo
     Do While archivo <> ""
         Dim resultado As Long
-        resultado = ProcesarArchivoNapoles(rutaEntrada & archivo, trasbordosPendientes)
+        resultado = ProcesarArchivoMatriz(rutaEntrada & archivo, trasbordosPendientes)
 
         If resultado > 0 Then
             ' Mover a procesados con timestamp
@@ -104,7 +104,7 @@ ErrorHandler:
 End Sub
 
 
-Private Function ProcesarArchivoNapoles(ByVal rutaCompleta As String, _
+Private Function ProcesarArchivoMatriz(ByVal rutaCompleta As String, _
     ByRef trasbordos As Collection) As Long
     ' Retorna: cantidad de registros importados, -1 si formato invalido, 0 si duplicados
 
@@ -121,7 +121,7 @@ Private Function ProcesarArchivoNapoles(ByVal rutaCompleta As String, _
     parsed = ParseNaplesFilename(filename)
 
     If IsEmpty(parsed) Then
-        ProcesarArchivoNapoles = -1
+        ProcesarArchivoMatriz = -1
         Exit Function
     End If
 
@@ -139,7 +139,7 @@ Private Function ProcesarArchivoNapoles(ByVal rutaCompleta As String, _
     Set tblMaestra = GetTabla(TABLA_MAESTRA)
     If tblMaestra Is Nothing Then
         MsgBox "No se encontro la tabla " & TABLA_MAESTRA, vbCritical
-        ProcesarArchivoNapoles = 0
+        ProcesarArchivoMatriz = 0
         Exit Function
     End If
 
@@ -153,7 +153,7 @@ Private Function ProcesarArchivoNapoles(ByVal rutaCompleta As String, _
     If Not ValidarEstructuraXLSX(wsSource) Then
         wbSource.Close SaveChanges:=False
         MsgBox "Estructura inesperada en: " & filename, vbExclamation
-        ProcesarArchivoNapoles = 0
+        ProcesarArchivoMatriz = 0
         Exit Function
     End If
 
@@ -163,7 +163,7 @@ Private Function ProcesarArchivoNapoles(ByVal rutaCompleta As String, _
 
     ' Procesar cada fila de datos (fila 2 en adelante)
     For fila = 2 To ultimaFila
-        ' Leer campos del XLSX de Napoles
+        ' Leer campos del XLSX de Matriz
         Dim sailDate As Variant
         Dim pol As String
         Dim pod As String
@@ -294,7 +294,7 @@ NextRow:
     Next fila
 
     wbSource.Close SaveChanges:=False
-    ProcesarArchivoNapoles = importados
+    ProcesarArchivoMatriz = importados
 End Function
 
 

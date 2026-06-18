@@ -69,7 +69,7 @@ Public Const MATCH_ERROR As String = "ERROR"
 Public Const MATCH_UNMATCHED As String = "UNMATCHED"
 
 ' --- Direccion diferencia ROE ---
-Public Const DIR_FAVOR_NAPOLES As String = "A FAVOR NAPOLES"
+Public Const DIR_FAVOR_MATRIZ As String = "A FAVOR MATRIZ"
 Public Const DIR_FAVOR_NUESTRO As String = "A FAVOR NUESTRO"
 Public Const DIR_NEUTRO As String = "NEUTRO"
 

@@ -231,7 +231,7 @@ Public Function EsDemurrage(ByVal descripcion As String) As Boolean
     Next i
 End Function
 
-' --- Parseo de filename de Napoles ---
+' --- Parseo de filename de Matriz ---
 
 Public Function ParseNaplesFilename(ByVal filename As String) As Variant
     ' Parsea "ATL0126_006000070000000001.xlsx" en:

@@ -7,7 +7,7 @@ Option Explicit
 '
 ' CLAVE: La rendicion se agrupa por Viaje_Final (buque de arribo),
 ' NO por Viaje_Matriz. Una rendicion puede incluir facturas de
-' multiples viajes de Napoles que llegaron en el mismo buque.
+' multiples viajes de Matriz que llegaron en el mismo buque.
 ' ============================================================================
 
 Public Sub GENERAR_RENDICION()
@@ -191,7 +191,7 @@ Public Sub GENERAR_RENDICION()
         If totalDifROE > 0 Then
             wsOutput.Cells(filaOutput, 6).Value = DIR_FAVOR_NUESTRO
         Else
-            wsOutput.Cells(filaOutput, 6).Value = DIR_FAVOR_NAPOLES
+            wsOutput.Cells(filaOutput, 6).Value = DIR_FAVOR_MATRIZ
         End If
         wsOutput.Cells(filaOutput, 6).Font.Bold = True
     End If
@@ -228,7 +228,7 @@ Public Sub GENERAR_RENDICION()
            "Total USD: " & Format(totalUSD, "#,##0.00") & vbCrLf & _
            IIf(totalEUR <> 0, "Total EUR: " & Format(totalEUR, "#,##0.00") & vbCrLf, "") & _
            IIf(totalDifROE <> 0, "Dif. ROE: " & Format(Abs(totalDifROE), "#,##0.0000") & _
-               " " & IIf(totalDifROE > 0, DIR_FAVOR_NUESTRO, DIR_FAVOR_NAPOLES), ""), _
+               " " & IIf(totalDifROE > 0, DIR_FAVOR_NUESTRO, DIR_FAVOR_MATRIZ), ""), _
            vbInformation, "Rendicion Generada"
 
     Exit Sub

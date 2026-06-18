@@ -94,7 +94,7 @@ Private Function DialogoAsignarBuque(tbl As ListObject, filaIdx As Long, _
     msg = "TRASBORDO DETECTADO" & vbCrLf & vbCrLf & _
           "Shipment: " & shipment & vbCrLf & _
           "POL: " & pol & "  ->  POD: " & pod & vbCrLf & _
-          "Viaje Napoles: " & viajeMatriz & vbCrLf & vbCrLf & _
+          "Viaje Matriz: " & viajeMatriz & vbCrLf & vbCrLf & _
           "Flota disponible: " & flotaList & vbCrLf & vbCrLf & _
           "Ingrese el codigo del BUQUE DE ARRIBO (ej: GBA, GTX, GNI):" & vbCrLf & _
           "(Cancelar para asignar despues)"
@@ -189,7 +189,7 @@ Public Sub ReasignarBuque()
     Dim msg As String
     msg = "Shipment: " & shipmentID & vbCrLf & _
           "Ruta: " & pol & " -> " & pod & vbCrLf & _
-          "Viaje Napoles: " & viajeMatriz & vbCrLf & _
+          "Viaje Matriz: " & viajeMatriz & vbCrLf & _
           "Buque actual: " & IIf(Len(buqueActual) > 0, buqueActual & " (" & viajeActual & ")", "(sin asignar)") & vbCrLf & vbCrLf & _
           "Nuevo buque de arribo (ej: GBA):"
 

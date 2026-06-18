@@ -6,7 +6,7 @@ Option Explicit
 ' Sistema Conciliador Maritimo v2.0
 '
 ' Logica:
-'   1. Agrupa facturas Napoles por Shipment_ID (suma neta con notas de credito)
+'   1. Agrupa facturas Matriz por Shipment_ID (suma neta con notas de credito)
 '   2. Agrupa cobros USD por Shipment_ID (excluye demurrage)
 '   3. Cruza y clasifica en 4 escenarios
 '   4. Calcula diferencias ROE para facturas EUR
@@ -14,7 +14,7 @@ Option Explicit
 ' ============================================================================
 
 ' Diccionario simulado con Collection (VBA no tiene Dictionary nativo sin referencia)
-' Cada item es: "montoNapoles|montoEUR|roeMatriz|filaIndices"
+' Cada item es: "montoMatriz|montoEUR|roeMatriz|filaIndices"
 
 Public Sub EJECUTAR_CONCILIACION()
     Dim tblMaestra As ListObject
@@ -87,8 +87,8 @@ Public Sub EJECUTAR_CONCILIACION()
     ' ========================================================================
     ' PASO 2: Recorrer BASE_MAESTRA y hacer matching
     ' ========================================================================
-    Dim shipmentsNapolesVistos As Object
-    Set shipmentsNapolesVistos = CreateObject("Scripting.Dictionary")
+    Dim shipmentsMatrizVistos As Object
+    Set shipmentsMatrizVistos = CreateObject("Scripting.Dictionary")
 
     totalMatched = 0
     totalError = 0
@@ -112,7 +112,7 @@ Public Sub EJECUTAR_CONCILIACION()
         If UCase(viajeCerrado) = "SI" Then GoTo NextMaestra
 
         ' Registrar shipment como visto
-        shipmentsNapolesVistos(shipMaestra) = True
+        shipmentsMatrizVistos(shipMaestra) = True
 
         ' Buscar en cobrados
         If dictCobrados.Exists(shipMaestra) Then
@@ -138,7 +138,7 @@ Public Sub EJECUTAR_CONCILIACION()
                 totalPartial = totalPartial + 1
             End If
         Else
-            ' ERROR - Napoles facturo algo que no cobramos (Escenario 1)
+            ' ERROR - Matriz facturo algo que no cobramos (Escenario 1)
             tblMaestra.ListColumns("Cobrado_Match_Status").DataBodyRange.Cells(i, 1).Value = MATCH_ERROR
             tblMaestra.ListColumns("Estado_Operativo").DataBodyRange.Cells(i, 1).Value = ESTADO_ERROR
             tblMaestra.ListColumns("Monto_Cobrado_USD").DataBodyRange.Cells(i, 1).Value = 0
@@ -167,7 +167,7 @@ Public Sub EJECUTAR_CONCILIACION()
                 If difROE > TOLERANCIA_ROE Then
                     tblMaestra.ListColumns("Direccion_Diferencia").DataBodyRange.Cells(i, 1).Value = DIR_FAVOR_NUESTRO
                 ElseIf difROE < -TOLERANCIA_ROE Then
-                    tblMaestra.ListColumns("Direccion_Diferencia").DataBodyRange.Cells(i, 1).Value = DIR_FAVOR_NAPOLES
+                    tblMaestra.ListColumns("Direccion_Diferencia").DataBodyRange.Cells(i, 1).Value = DIR_FAVOR_MATRIZ
                 Else
                     tblMaestra.ListColumns("Direccion_Diferencia").DataBodyRange.Cells(i, 1).Value = DIR_NEUTRO
                 End If
@@ -182,8 +182,8 @@ NextMaestra:
     ' ========================================================================
     Dim shipKey As Variant
     For Each shipKey In dictCobrados.Keys
-        If Not shipmentsNapolesVistos.Exists(CStr(shipKey)) Then
-            ' Este shipment esta cobrado pero no tiene factura de Napoles
+        If Not shipmentsMatrizVistos.Exists(CStr(shipKey)) Then
+            ' Este shipment esta cobrado pero no tiene factura de Matriz
             CrearPlaceholderFaltaFactura tblMaestra, CStr(shipKey), CDbl(dictCobrados(CStr(shipKey)))
             totalFaltaFact = totalFaltaFact + 1
         End If
@@ -220,7 +220,7 @@ End Sub
 
 
 Private Sub CrearPlaceholderFaltaFactura(tbl As ListObject, shipmentID As String, montoCobrado As Double)
-    ' Crea una fila placeholder para cobros sin factura de Napoles
+    ' Crea una fila placeholder para cobros sin factura de Matriz
     Dim newRow As ListRow
     Set newRow = tbl.ListRows.Add
 
@@ -229,7 +229,7 @@ Private Sub CrearPlaceholderFaltaFactura(tbl As ListObject, shipmentID As String
         .Cells(1, 3).Value = shipmentID                           ' Shipment_ID
         .Cells(1, 6).Value = 0                                     ' Monto_USD (no hay factura)
         .Cells(1, 12).Value = ESTADO_FALTA_FACTURA                ' Estado_Operativo
-        .Cells(1, 13).Value = "Cobrado sin factura Napoles"       ' Observaciones
+        .Cells(1, 13).Value = "Cobrado sin factura Matriz"       ' Observaciones
         .Cells(1, 14).Value = "NO"                                 ' Viaje_Cerrado
         .Cells(1, 21).Value = ESTADO_COBRADO_SIN_FAC              ' Cobrado_Match_Status
         .Cells(1, 22).Value = montoCobrado                         ' Monto_Cobrado_USD
