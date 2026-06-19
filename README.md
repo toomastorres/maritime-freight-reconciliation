@@ -78,3 +78,10 @@ modAnalisisCobrados → modRendicion → modCierreViaje`.
 
 Excel · VBA · Python (`openpyxl` para armar el libro) · diseño por módulos con responsabilidades
 separadas y reglas de negocio documentadas.
+
+## ♻️ ¿A quién le sirve / cómo reutilizarlo?
+
+Referencia para **conciliar facturas contra cobranzas en Excel/VBA** con reglas de negocio claras
+(matching por ID, estados, diferencia de cambio). Para adaptarlo: armá el libro con los scripts de `tools/`,
+importá los módulos de `vba/` y ajustá `modConfig.bas` (hojas, tablas, tolerancias) a tu caso. Las reglas
+están documentadas en [docs/REGLAS_DE_NEGOCIO.md](docs/REGLAS_DE_NEGOCIO.md).
